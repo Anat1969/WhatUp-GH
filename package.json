@@ -6,7 +6,7 @@
   "type": "module",
   "engines": { "node": ">=18" },
   "scripts": {
-    "start": "node src/server.mjs",
+    "start": "node scripts/local.mjs",
     "test": "node tests/app.test.mjs"
   }
 }
