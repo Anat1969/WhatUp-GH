@@ -280,8 +280,13 @@ export function handle(req, res) {
     if (config.missing.length) {
       return send(res, 500, 'text/plain', 'חסרים משתני סביבה: ' + config.missing.join(', '));
     }
-    const app = createApp({ config, storage: createStorage(process.env) });
-    defaultHandle = createHandler(app);
+    let storage;
+    try {
+      storage = createStorage(process.env);
+    } catch (err) {
+      return send(res, 500, 'text/plain', 'הגדרת אחסון חסרה: ' + err.message);
+    }
+    defaultHandle = createHandler(createApp({ config, storage }));
   }
   return defaultHandle(req, res);
 }
