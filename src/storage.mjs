@@ -95,7 +95,44 @@ export function supabaseStorage({ url, key, table = 'whatup_journal' }) {
   };
 }
 
+
+// ---------- זיכרון (הדגמה בפריסה בלי אחסון חיצוני) ----------
+// נתונים נשמרים רק בזמן ריצה של הפונקציה, ולכן לא מתמידים. מסומנים כדוגמה.
+export function memoryStorage(seed = []) {
+  const rows = seed.map((r) => ({ ...r }));
+  const ok = (v) => Promise.resolve(v);
+  return {
+    kind: "memory",
+    list: () => ok(rows.slice()),
+    get: (id) => ok(rows.find((r) => r.id === id) ?? null),
+    findBySid: (sid) => ok(rows.some((r) => r.message_sid === sid)),
+    insert: (row) => {
+      if (rows.some((r) => r.message_sid === row.message_sid)) return ok(false);
+      rows.push(row);
+      return ok(true);
+    },
+    claim: (id, from, patch) => {
+      const r = rows.find((x) => x.id === id);
+      if (!r) return ok({ missing: true });
+      if (!from.includes(r.status)) return ok({ conflict: r.status });
+      Object.assign(r, patch);
+      return ok({ row: r });
+    },
+    update: (id, patch) => {
+      const r = rows.find((x) => x.id === id);
+      if (r) Object.assign(r, patch);
+      return ok(r ?? null);
+    },
+  };
+}
+
+const DEMO_ROWS = [
+  { id: "demo-1", message_sid: "DEMO1", received_at: "2026-12-01T09:12:00Z", from_number: "whatsapp:+972500000001", profile_name: "דוגמה: דנה", body: "היי, מתי נוכל להיפגש השבוע?", media_urls: [], summary: "שואלת מתי אפשר להיפגש השבוע.", drafts: ["נוכל ביום חמישי, מתאים לך?", "אשמח, אבדוק את היומן ואחזור אליך.", "מה דעתך על יום שלישי?"], draft: "נוכל ביום חמישי, מתאים לך?", status: "pending", reply: null, error: null },
+  { id: "demo-2", message_sid: "DEMO2", received_at: "2026-12-01T09:40:00Z", from_number: "whatsapp:+972500000002", profile_name: "דוגמה: יוסי", body: "תזכיר לי לשלוח את החשבונית עד יום חמישי", media_urls: [], summary: "מבקש תזכורת לשלוח חשבונית עד יום חמישי.", drafts: ["בטח, אזכיר לך מחר בבוקר.", "אשלח עד יום רביעי."], draft: "בטח, אזכיר לך מחר בבוקר.", status: "pending", reply: null, error: null },
+];
+
 export function createStorage(env) {
+  if (env.VERCEL && !env.SUPABASE_URL) return memoryStorage(DEMO_ROWS);
   if (env.SUPABASE_URL) {
     if (!env.SUPABASE_SERVICE_ROLE_KEY) throw new Error('חסר SUPABASE_SERVICE_ROLE_KEY');
     return supabaseStorage({ url: env.SUPABASE_URL, key: env.SUPABASE_SERVICE_ROLE_KEY });

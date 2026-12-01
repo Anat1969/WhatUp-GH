@@ -253,7 +253,7 @@ export function createHandler(app) {
 
       if (req.method === 'GET' && url.pathname === '/') {
         const entries = await app.storage.list();
-        return send(res, 200, 'text/html; charset=utf-8', renderPage(entries, url.searchParams.get('msg')));
+        return send(res, 200, 'text/html; charset=utf-8', renderPage(entries, url.searchParams.get('msg') || (app.storage.kind === 'memory' ? 'מצב דוגמה: ההודעות לא נשמרות בין הפעלות. לשמירה קבועה הריצו את האפליקציה על המחשב.' : null)));
       }
 
       const m = url.pathname.match(/^\/(approve|ignore)\/([\w-]+)$/);
