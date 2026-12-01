@@ -52,3 +52,10 @@
 ## מה נבדק ומה לא
 נבדק אוטומטית: חתימה, שמירה, כפילות, סיסמה, שליחה, אישור כפול, תשובה ריקה, וסימון "לא לענות".
 לא נבדק: שליחה אמיתית לוואטסאפ, וחלון 24 השעות.
+
+## אחסון ופריסה (עדכון)
+- `src/storage.mjs`: שני מימושים. קובץ מקומי לפיתוח ובדיקות, ו-Supabase בפריסה. הבחירה לפי `SUPABASE_URL`.
+- טבלה: `public.whatup_journal` ב-Supabase (פרויקט `cultura-GH`), עם RLS פעיל בלי מדיניות. הגישה רק מהשרת עם `SUPABASE_SERVICE_ROLE_KEY`.
+- עדכון סטטוס נעשה כעדכון מותנה (`status in (...)`), כך שאישור כפול לא נשלח פעמיים גם בין מופעים שונים.
+- פריסה: Vercel, פרויקט `lorsal`, דרך `vercel.json` ו-`api/index.mjs`.
+- משתנים נוספים בפריסה: `SUPABASE_SERVICE_ROLE_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`, `UI_PASS`.
