@@ -10,13 +10,11 @@ export function loadConfig(env = process.env) {
     waFrom: env.TWILIO_WHATSAPP_FROM || '',
     twilioApi: env.TWILIO_API_BASE || 'https://api.twilio.com',
     uiUser: env.UI_USER || 'admin',
-    uiPass: env.UI_PASS || '',
     anthropicKey: env.ANTHROPIC_API_KEY || '',
     draftModel: env.DRAFT_MODEL || 'claude-haiku-5-5',
   };
   const missing = Object.entries({
     TWILIO_AUTH_TOKEN: cfg.twilioToken,
-    UI_PASS: cfg.uiPass,
     TWILIO_ACCOUNT_SID: cfg.twilioSid,
     TWILIO_WHATSAPP_FROM: cfg.waFrom,
   })
@@ -34,7 +32,7 @@ const SYSTEM = [
 ].join('\n');
 
 export function createApp({ config, storage }) {
-  const { publicUrl, twilioSid, twilioToken, waFrom, twilioApi, uiUser, uiPass, anthropicKey, draftModel } = config;
+  const { publicUrl, twilioSid, twilioToken, waFrom, twilioApi, anthropicKey, draftModel } = config;
 
   function safeEqual(a, b) {
     const ba = Buffer.from(String(a));
@@ -48,13 +46,6 @@ export function createApp({ config, storage }) {
     for (const key of Object.keys(params).sort()) data += key + params[key];
     const expected = crypto.createHmac('sha1', twilioToken).update(data, 'utf8').digest('base64');
     return safeEqual(expected, header);
-  }
-
-  function authed(req) {
-    const h = req.headers.authorization || '';
-    if (!h.startsWith('Basic ')) return false;
-    const [user, pass] = Buffer.from(h.slice(6), 'base64').toString().split(':');
-    return safeEqual(user, uiUser) && safeEqual(pass ?? '', uiPass);
   }
 
   async function analyze(body) {
@@ -146,7 +137,7 @@ export function createApp({ config, storage }) {
     return 'סומן כלא נענה';
   }
 
-  return { publicUrl, validTwilioSignature, authed, receive, approve, ignore, storage };
+  return { publicUrl, validTwilioSignature, receive, approve, ignore, storage };
 }
 
 // ---------- תצוגה ----------
@@ -263,10 +254,6 @@ export function createHandler(app) {
         // מחזירים תגובה ריקה ל-Twilio, ומעבדים את ההודעה לפני שהפונקציה נסגרת
         await app.receive(params).catch((err) => console.error('קבלת הודעה נכשלה:', err));
         return send(res, 200, 'text/xml', '<?xml version="1.0" encoding="UTF-8"?><Response/>');
-      }
-
-      if (!app.authed(req)) {
-        return send(res, 401, 'text/plain', 'Unauthorized', { 'WWW-Authenticate': 'Basic realm="journal"' });
       }
 
       if (req.method === 'GET' && url.pathname === '/') {

@@ -8,7 +8,6 @@ import assert from 'node:assert/strict';
 
 const TOKEN = 'test-token';
 const SID = 'ACtest000';
-const UI_PASS = 'pw123';
 const APP_PORT = 4011;
 const MOCK_PORT = 4010;
 const JOURNAL = path.resolve('data/test-journal.json');
@@ -47,7 +46,6 @@ const app = spawn('node', ['scripts/local.mjs'], {
     TWILIO_AUTH_TOKEN: TOKEN,
     TWILIO_WHATSAPP_FROM: 'whatsapp:+14155238886',
     TWILIO_API_BASE: `http://localhost:${MOCK_PORT}`,
-    UI_PASS,
     JOURNAL_FILE: JOURNAL,
     ANTHROPIC_API_KEY: '',
   },
@@ -58,7 +56,7 @@ app.stdout.on('data', (d) => (appLog += d));
 app.stderr.on('data', (d) => (appLog += d));
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const auth = 'Basic ' + Buffer.from(`admin:${UI_PASS}`).toString('base64');
+const auth = '';
 
 async function postWebhook(params, sign = true) {
   const body = new URLSearchParams(params).toString();
@@ -122,9 +120,9 @@ try {
     assert.equal(j.length, 1);
   });
 
-  await test('דף היומן דורש סיסמה', async () => {
+  await test('דף היומן פתוח בלי כניסה', async () => {
     const r = await fetch(PUBLIC + '/');
-    assert.equal(r.status, 401);
+    assert.equal(r.status, 200);
   });
 
   await test('דף היומן מוצג בעברית עם ההודעה', async () => {
