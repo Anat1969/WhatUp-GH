@@ -1,6 +1,6 @@
 // הרצה מקומית: שרת HTTP רגיל. בפריסה נכנסים דרך api/index.mjs.
 import http from 'node:http';
-import { loadConfig, createApp, createHandler } from './app.mjs';
+import { loadConfig, createApp, createHandler } from './journal-app.mjs';
 import { createStorage } from './storage.mjs';
 
 const config = loadConfig();
