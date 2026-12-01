@@ -13,13 +13,8 @@ export function loadConfig(env = process.env) {
     anthropicKey: env.ANTHROPIC_API_KEY || '',
     draftModel: env.DRAFT_MODEL || 'claude-haiku-5-5',
   };
-  const missing = Object.entries({
-    TWILIO_AUTH_TOKEN: cfg.twilioToken,
-    TWILIO_ACCOUNT_SID: cfg.twilioSid,
-    TWILIO_WHATSAPP_FROM: cfg.waFrom,
-  })
-    .filter(([, v]) => !v)
-    .map(([k]) => k);
+  // ערכי Twilio נדרשים רק לשליחה. היומן עצמו מוצג בלעדיהם.
+  const missing = [];
   return { ...cfg, missing };
 }
 
