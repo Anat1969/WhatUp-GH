@@ -1,7 +1,7 @@
 // הרצה מקומית: שרת HTTP רגיל. בפריסה נכנסים דרך api/index.mjs.
 import http from 'node:http';
-import { loadConfig, createApp, createHandler } from './journal-app.mjs';
-import { createStorage } from './storage.mjs';
+import { loadConfig, createApp, createHandler } from '../src/journal-app.mjs';
+import { createStorage } from '../src/storage.mjs';
 
 const config = loadConfig();
 if (!config.uiPass || config.missing.length) {

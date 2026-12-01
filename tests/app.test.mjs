@@ -38,7 +38,7 @@ function twilioSig(url, params) {
   return crypto.createHmac('sha1', TOKEN).update(data, 'utf8').digest('base64');
 }
 
-const app = spawn('node', ['src/server.mjs'], {
+const app = spawn('node', ['scripts/local.mjs'], {
   env: {
     ...process.env,
     PORT: String(APP_PORT),
