@@ -1,0 +1,12 @@
+{
+  "name": "whatup-gh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "יומן וואטסאפ עם אישור תשובה ידני",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node tests/app.test.mjs"
+  }
+}
