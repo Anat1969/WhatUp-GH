@@ -4,7 +4,7 @@ import { loadConfig, createApp, createHandler } from '../src/journal-app.mjs';
 import { createStorage } from '../src/storage.mjs';
 
 const config = loadConfig();
-if (!config.uiPass || config.missing.length) {
+if (config.missing.length) {
   console.error('חסרים משתני סביבה: ' + config.missing.join(', '));
   process.exit(1);
 }

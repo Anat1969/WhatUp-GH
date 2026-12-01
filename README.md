@@ -19,7 +19,6 @@ export TWILIO_ACCOUNT_SID=ACxxxxxxxx
 export TWILIO_AUTH_TOKEN=xxxxxxxx
 export TWILIO_WHATSAPP_FROM=whatsapp:+14155238886
 export PUBLIC_URL=https://your-tunnel.example.com
-export UI_PASS=choose-a-strong-password
 # רשות: תקציר וטיוטות
 export ANTHROPIC_API_KEY=sk-ant-xxxxxxxx
 
@@ -32,7 +31,7 @@ https://your-tunnel.example.com/webhook/whatsapp
 ```
 השיטה: POST.
 
-פתחו את היומן ב-`PUBLIC_URL`. שם המשתמש ברירת מחדל: `admin`, והסיסמה היא `UI_PASS`.
+פתחו את היומן ב-`PUBLIC_URL`. הדף פתוח בלי כניסה, ולכן כל מי שמכיר את הכתובת יכול לאשר שליחה.
 
 ## בדיקות
 ```bash
