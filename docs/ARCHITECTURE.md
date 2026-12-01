@@ -11,9 +11,9 @@
 | שיטה | נתיב | אימות | תפקיד |
 |---|---|---|---|
 | POST | `/webhook/whatsapp` | חתימה של Twilio | קליטת הודעה |
-| GET | `/` | Basic Auth | דף היומן |
-| POST | `/approve/:id` | Basic Auth | אישור ושליחה |
-| POST | `/ignore/:id` | Basic Auth | סימון "לא לענות" |
+| GET | `/` | ללא | דף היומן |
+| POST | `/approve/:id` | ללא | אישור ושליחה |
+| POST | `/ignore/:id` | ללא | סימון "לא לענות" |
 
 ## מצבי הודעה
 `pending` ← קליטה.
@@ -30,7 +30,7 @@
 
 ## אבטחה
 - חתימת Twilio: HMAC-SHA1 על כתובת מלאה ושדות ממוינים, השוואה בזמן קבוע.
-- סיסמה: השרת לא עולה בלי `UI_PASS`.
+- הדף פתוח בלי סיסמה, לפי החלטת ענת. מי שמכיר את הכתובת יכול לאשר שליחה. זה סיכון מתועד.
 - אין סודות בקוד. כל הערכים במשתני סביבה.
 - גודל גוף בקשה מוגבל ל-1MB.
 
@@ -40,7 +40,6 @@
 | `TWILIO_ACCOUNT_SID` | כן | מזהה החשבון |
 | `TWILIO_AUTH_TOKEN` | כן | טוקן, משמש גם לחתימה |
 | `TWILIO_WHATSAPP_FROM` | כן | מספר השולח, בתבנית `whatsapp:+...` |
-| `UI_PASS` | כן | סיסמה לדף היומן |
 | `PUBLIC_URL` | מומלץ | הכתובת הציבורית, נדרשת לאימות החתימה |
 | `UI_USER` | לא | ברירת מחדל `admin` |
 | `ANTHROPIC_API_KEY` | לא | לתקציר וטיוטות |
@@ -58,4 +57,4 @@
 - טבלה: `public.whatup_journal` ב-Supabase (פרויקט `cultura-GH`), עם RLS פעיל בלי מדיניות. הגישה רק מהשרת עם `SUPABASE_SERVICE_ROLE_KEY`.
 - עדכון סטטוס נעשה כעדכון מותנה (`status in (...)`), כך שאישור כפול לא נשלח פעמיים גם בין מופעים שונים.
 - פריסה: Vercel, פרויקט `lorsal`, דרך `vercel.json` ו-`api/index.mjs`.
-- משתנים נוספים בפריסה: `SUPABASE_SERVICE_ROLE_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`, `UI_PASS`.
+- משתנים נוספים בפריסה: `SUPABASE_SERVICE_ROLE_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`.
